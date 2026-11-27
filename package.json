@@ -1,0 +1,65 @@
+{
+  "name": "@secblast/mcp",
+  "version": "1.0.0",
+  "mcpName": "com.secblast/sec-blast",
+  "description": "Stdio MCP server bridge for SEC Blast — SEC EDGAR filings since 1993, full-text search, 10-K/10-Q/20-F sections, XBRL financials, 8-K events, Form 4 insider trades, and 13F holdings",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "secblast-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp src/catalog.json dist/catalog.json && chmod +x dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "sec",
+    "edgar",
+    "sec-filings",
+    "xbrl",
+    "10-k",
+    "8-k",
+    "13f",
+    "form-4",
+    "insider-trading",
+    "financial-data",
+    "ai-agents"
+  ],
+  "author": "SEC Blast",
+  "license": "MIT",
+  "homepage": "https://www.secblast.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/secblast/secblast-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/secblast/secblast-mcp/issues",
+    "email": "support@secblast.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

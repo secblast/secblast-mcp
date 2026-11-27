@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.secblast/sec-blast",
+  "title": "SEC Blast",
+  "description": "SEC EDGAR filings since 1993: search, 10-K sections, XBRL financials, 8-K events, Form 4, and 13F.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.secblast.com/mcp",
+  "repository": {
+    "url": "https://github.com/secblast/secblast-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.secblast.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional when using OAuth 2.1. For API key auth, send 'Bearer <SECBLAST_API_KEY>'.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@secblast/mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SECBLAST_API_KEY",
+          "description": "SEC Blast API key (free key at https://www.secblast.com/dashboard/keys).",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
