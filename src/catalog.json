@@ -52,19 +52,71 @@
             "description": "Screen: exchange(s) listed on, e.g. \"Nasdaq\" or [\"NYSE\", \"Nasdaq\"] (Nasdaq, NYSE, OTC, CBOE)."
           },
           "sic": {
-            "$ref": "#/properties/exchange",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Screen: SIC industry code(s) or ranges, e.g. \"6022\" or \"6020-6029\" (commercial banks); sec_sic_lookup finds codes."
           },
           "state_of_incorporation": {
-            "$ref": "#/properties/exchange",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Screen: 2-letter state of incorporation, e.g. \"DE\"."
           },
           "business_state": {
-            "$ref": "#/properties/exchange",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Screen: 2-letter state of the business address, e.g. \"TX\"."
           },
           "entity_type": {
-            "$ref": "#/properties/exchange",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Screen: SEC entity type, e.g. \"operating\" (companies) or \"other\"."
           },
           "has_ticker": {
@@ -95,6 +147,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Find SEC company",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -154,6 +207,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Latest SEC filing",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -232,15 +286,54 @@
             "description": "Whether to include amendments (default include)."
           },
           "form_type": {
-            "$ref": "#/properties/form",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Exact form type(s) as filed, e.g. 10-K/A."
           },
           "items": {
-            "$ref": "#/properties/form",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "8-K item codes, e.g. [\"2.02\", \"5.02\"]; a filing matches when it has any of them."
           },
           "status": {
-            "$ref": "#/properties/form",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Filing status(es): provisional, final, deleted; array or comma list; default every status, deleted filings included."
           },
           "filed_from": {
@@ -250,7 +343,9 @@
             "description": "Earliest filing date, YYYY-MM-DD, inclusive, e.g. \"2026-01-01\"."
           },
           "filed_to": {
-            "$ref": "#/properties/filed_from",
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "description": "Latest filing date, YYYY-MM-DD, inclusive, e.g. \"2026-11-14\"."
           },
           "accepted_from": {
@@ -302,6 +397,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "List SEC filings",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -332,6 +428,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get SEC filing",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -387,31 +484,122 @@
             "description": "Root form types: 10-K matches 10-K, 10-K/A, 10-K405. A leading - excludes (\"-4\")."
           },
           "form_types": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Exact form types, e.g. 10-K/A. A leading - excludes."
           },
           "doctypes": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Document types; a * suffix matches a prefix (EX-10*)."
           },
           "ciks": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "CIKs (1 to 10 digits each)."
           },
           "tickers": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Tickers; resolved to CIKs."
           },
           "sics": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "SIC codes; a * suffix matches a prefix (73*)."
           },
           "states": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Business-address state codes."
           },
           "inc_states": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "State-of-incorporation codes."
           },
           "filed_from": {
@@ -421,7 +609,9 @@
             "description": "Earliest filing date, YYYY-MM-DD."
           },
           "filed_to": {
-            "$ref": "#/properties/filed_from",
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "description": "Latest filing date, YYYY-MM-DD."
           },
           "as_of": {
@@ -431,7 +621,20 @@
             "description": "Only filings SEC accepted by then (inclusive)."
           },
           "status": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Filing status(es): provisional, final, deleted; array or comma list; default every status, deleted filings included."
           },
           "primary_only": {
@@ -491,7 +694,20 @@
             "description": "With group=filing: documents per filing, 1 to 10 (default 3)."
           },
           "facets": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Facets to compute: form, year, sic, state."
           },
           "limit": {
@@ -510,6 +726,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Search SEC filings",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -571,6 +788,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Read SEC filing",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -711,7 +929,20 @@
             "description": "view=standard_frame: the standard field (required), e.g. \"revenue\"."
           },
           "periods": {
-            "$ref": "#/properties/fields",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "view=standard: annual, quarterly, ytd, instant, or all (default annual,quarterly); view=segments: annual (default) or quarterly."
           },
           "from": {
@@ -721,7 +952,9 @@
             "description": "view=standard, segments: first period end, YYYY-MM-DD, e.g. \"2022-01-01\"."
           },
           "to": {
-            "$ref": "#/properties/from",
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "description": "view=standard, segments: last period end, YYYY-MM-DD."
           },
           "ttm": {
@@ -729,11 +962,37 @@
             "description": "view=standard, standard_frame: add trailing-twelve-month values (default false)."
           },
           "axis": {
-            "$ref": "#/properties/fields",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "view=segments: segment, product, geography, customer (default all)."
           },
           "segment_kind": {
-            "$ref": "#/properties/fields",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "view=segments: revenue, operating_income, assets, long_lived_assets, depreciation_amortization, capital_expenditure, expense (default all)."
           },
           "category": {
@@ -788,6 +1047,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get SEC financials",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -838,15 +1098,57 @@
             "description": "Insider and Form 144 kinds: the issuer (the company whose stock is traded). A ticker or CIK, or a list of up to 100, e.g. \"AAPL\", \"320193\", or [\"AAPL\", \"MSFT\"]."
           },
           "owner_cik": {
-            "$ref": "#/properties/issuer_cik",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "minItems": 1,
+                "maxItems": 1000
+              }
+            ],
             "description": "Insider kinds: a reporting owner's CIK (the officer, director, or 10% holder), or a list of up to 100 CIKs."
           },
           "seller_cik": {
-            "$ref": "#/properties/issuer_cik",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "minItems": 1,
+                "maxItems": 1000
+              }
+            ],
             "description": "proposed_sales: the seller's CIK, or a list of up to 100 CIKs."
           },
           "cik": {
-            "$ref": "#/properties/issuer_cik",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "minItems": 1,
+                "maxItems": 1000
+              }
+            ],
             "description": "manager_holdings / manager_periods: the 13F manager's CIK (one), e.g. \"1067983\" (Berkshire Hathaway); offerings: the Form D issuer, as a ticker or CIK, or a list of up to 100."
           },
           "series_id": {
@@ -906,11 +1208,15 @@
             "description": "institutional_holders / manager_holdings: the 13F report period, a quarter end YYYY-MM-DD, e.g. \"2026-06-30\"."
           },
           "period_from": {
-            "$ref": "#/properties/period",
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "description": "manager_periods: first period; fund_reports: first report date (inclusive)."
           },
           "period_to": {
-            "$ref": "#/properties/period",
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "description": "manager_periods: last period; fund_reports: last report date (inclusive)."
           },
           "put_call": {
@@ -924,11 +1230,15 @@
             "description": "institutional_holders: option rows (default any)."
           },
           "filed_from": {
-            "$ref": "#/properties/period",
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "description": "Insider, Form 144, fund_holdings, and offerings kinds: first filing date (inclusive)."
           },
           "filed_to": {
-            "$ref": "#/properties/period",
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "description": "Insider and Form 144 kinds: last filing date (inclusive). Insider kinds without issuer_cik, owner_cik (or code) need a window of at most 31 days."
           },
           "view": {
@@ -964,6 +1274,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get SEC holdings",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1020,6 +1331,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get SEC filing tables",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1075,6 +1387,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Get SEC filing data",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1130,7 +1443,9 @@
             "description": "First filing date (inclusive)."
           },
           "filed_to": {
-            "$ref": "#/properties/filed_from",
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "description": "Last filing date (inclusive)."
           },
           "status": {
@@ -1169,7 +1484,20 @@
             "description": "view=items: where the item was found: header (SEC's item list), body (a heading in the text) or both. Needs cik or a window of at most 366 days."
           },
           "event_type": {
-            "$ref": "#/properties/status",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "view=extracted: only these event types, e.g. [\"merger_acquisition\"] for 1.01 merger and acquisition agreements (others: credit_agreement, lease_agreement, supply_agreement, other_agreement); 2.01: transaction_completed. Needs cik or a window of at most 366 days."
           },
           "min_confidence": {
@@ -1211,6 +1539,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "List SEC 8-K events",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1258,7 +1587,9 @@
             "description": "First filing date (inclusive)."
           },
           "filed_to": {
-            "$ref": "#/properties/filed_from",
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "description": "Last filing date (inclusive)."
           },
           "status": {
@@ -1288,7 +1619,20 @@
             "description": "Amendments (default include). Needs cik or a filed_from/filed_to window of at most 366 days."
           },
           "filing_status": {
-            "$ref": "#/properties/status",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "Filing status(es): provisional, final, deleted."
           },
           "as_of": {
@@ -1324,6 +1668,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "List SEC filing sections",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1355,7 +1700,9 @@
             "description": "status=former: first merger close date, YYYY-MM-DD, inclusive, e.g. \"2021-01-01\"."
           },
           "closed_to": {
-            "$ref": "#/properties/closed_from",
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "description": "status=former: last merger close date, YYYY-MM-DD, inclusive, e.g. \"2021-12-31\"."
           },
           "limit": {
@@ -1377,6 +1724,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "List SPACs and de-SPACs",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1410,6 +1758,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Look up SEC SIC codes",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1481,6 +1830,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Send feedback to SEC Blast",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -1523,6 +1873,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "SEC Blast API docs",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1562,6 +1913,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Create a temporary API key",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -1617,31 +1969,122 @@
             "description": "create: root form types, e.g. 8-K or [\"10-K\", \"10-Q\"]; a leading - excludes."
           },
           "form_types": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "create: exact form types, e.g. 8-K/A."
           },
           "ciks": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "create: CIKs."
           },
           "tickers": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "create: tickers (resolved to CIKs when the subscription is saved)."
           },
           "sics": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "create: SIC codes; a * suffix matches a prefix."
           },
           "states": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "create: business-address state codes."
           },
           "inc_states": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "create: state-of-incorporation codes."
           },
           "items": {
-            "$ref": "#/properties/forms",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 1000
+              }
+            ],
             "description": "create: 8-K item codes, e.g. 2.02."
           },
           "include_corrections": {
@@ -1679,6 +2122,7 @@
         "$schema": "http://json-schema.org/draft-07/schema#"
       },
       "annotations": {
+        "title": "Watch SEC filings",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": false,
